@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Academy cheat sheets</title>
+<meta name="claude:search" content="Five one-page cheat sheets summarising free Claude Academy courses: Claude 101, AI Fluency, AI capabilities and limitations, Claude Cowork and human-agent teams. Read each sheet on screen, jump between them from colour-coded cards, copy example prompts, or print one sheet per A4 page. A study guide and quick-reference card set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a study reference that stays calm and scannable
+   IDEA a set of laminated quick-reference cards, each with its own coloured tab, like a pharmacy box set
+   PICTURE five tabbed cards fanned across the first screen, each showing its course and core framework; click to jump
+   COLOUR white, emerald #00a86b, pale pink #ffd6e0, black; night #04140d
+   TYPE Schibsted Grotesk 800 for titles + Schibsted Grotesk text
+   LAYOUT title and lead across the top, card row full width beneath; sheets follow as full-width panels, two columns above 900px, one on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#111111,#eef4f0);--mute:light-dark(#4a4f4c,#a9b8b0);--rule:light-dark(#d9dcda,#1f3a2e);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69a);--pk:light-dark(#ffd6e0,#4a2430);--pkink:light-dark(#5c1a2b,#ffd6e0);--panel:light-dark(#f4f7f5,#0a2018)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:17px;letter-spacing:0;margin:0 0 8px}
+.top{background:var(--em);color:#04140d}
+.top .lead{max-width:62ch;font-size:17px;margin:14px 0 0}
+.top a{color:#04140d}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,40px)}
+.card{display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:18px 16px 16px;border-radius:6px;background:#fff;color:#111;text-decoration:none;box-shadow:0 2px 0 #00000026;position:relative;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .tab{position:absolute;top:-10px;left:16px;padding:2px 10px;border-radius:4px 4px 0 0;font-weight:800;font-size:14px;background:var(--c);color:var(--ct)}
+.card b{display:block;font-size:19px;line-height:1.15;letter-spacing:-.01em;margin-top:6px}
+.card .big{font-size:clamp(30px,3vw,40px);font-weight:800;line-height:1;color:var(--ct2)}
+.card small{display:block;font-size:13px;color:#4a4f4c;margin-top:4px}
+.c1{--c:#111;--ct:#fff;--ct2:#111}
+.c2{--c:#ffd6e0;--ct:#5c1a2b;--ct2:#b0294f}
+.c3{--c:#007a4e;--ct:#fff;--ct2:#007a4e}
+.c4{--c:#ffd6e0;--ct:#5c1a2b;--ct2:#b0294f}
+.c5{--c:#111;--ct:#fff;--ct2:#111}
+.note{font-size:14px;margin:22px 0 0;max-width:80ch}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.jump .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,16px)}
+nav.jump a{flex:none;padding:8px 12px;border-radius:4px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.jump a:hover,nav.jump a.on{background:var(--pk);color:var(--pkink)}
+.sheet{border-bottom:8px solid var(--em)}
+.sheet:nth-of-type(even){background:var(--panel)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:14px}
+.num{font-size:15px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:4px}
+.meta{font-size:14px;color:var(--mute)}
+.sum{font-size:18px;max-width:72ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 40px}
+.full{grid-column:1/-1}
+.box p,.box li{max-width:70ch}
+.box ul,.box ol{margin:0;padding-left:1.25em}
+.box li{margin-bottom:5px}
+.box p{margin:0 0 8px}
+.ref{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:800;border-bottom:2px solid var(--ink);padding:8px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.checks{list-style:none;padding-left:0!important}
+.checks li{position:relative;padding-left:30px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--emd);border-radius:3px}
+.prompt{background:var(--pk);color:var(--pkink);border-radius:6px;padding:14px 16px;position:relative}
+.prompt p{margin:0;padding-right:70px}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;padding-right:70px}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:6px 12px;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:4px;font:600 14px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.copy:hover{background:#ffffff66}
+.aside{border-left:4px solid var(--em);padding-left:14px}
+.src{margin-top:22px;font-size:14px;color:var(--mute)}
+.src a{margin-right:4px}
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:80ch;margin:0 0 8px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px}.card{min-height:170px;padding:16px 12px 12px}.card b{font-size:16px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:800;font-size:13px;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
+@media print{@page{size:A4;margin:12mm}:root{color-scheme:light}body{font-size:11px;background:#fff;color:#000}nav.jump,.copy,.cards{display:none}.band{padding:0}.top{background:#fff;break-after:page}.sheet{break-before:page;border:0;background:#fff!important}h2{font-size:22px}.sum{font-size:12px}.grid{gap:8px 18px}table{font-size:10px}.prompt{border:1px solid #999}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band" id="top">
+<div class="wrap">
+<h1>Claude Academy cheat sheets</h1>
+<p class="lead">Five one-page summaries of free Anthropic courses on <a href="https://academy.claude.com/courses">Claude Academy</a>, written from the live lesson pages in December 2026. Use a sheet as a quick way in, or as a reminder after the course.</p>
+<div class="cards" id="cards"></div>
+<p class="note">Independent summaries, not an Anthropic publication. Courses change, so check the lesson pages for the latest. At work, follow your organisation's rules on which AI tools and data you may use, and keep customer personal information and card data out of prompts unless the task needs it.</p>
+</div>
+</header>
+
+<nav class="jump" aria-label="Cheat sheets"><div class="wrap" id="jump"></div></nav>
+
+<main>
+
+<section class="sheet band" id="claude-101">
+<div class="wrap">
+<div class="head"><span class="num">1</span><h2>Claude 101</h2><span class="meta">13 lessons · 2.5 hr · <a href="https://academy.claude.com/courses/claude-101">open the course</a></span></div>
+<p class="sum">Brief Claude the way you'd brief a capable colleague, pick the right place for the work, and check the result before you rely on it. Any plan, including Free, can start the course; some features need a paid plan.</p>
+<div class="grid">
+<div class="box">
+<h3>A good prompt has three parts <span class="ref">[1]</span></h3>
+<ol>
+<li><b>Set the stage:</b> who you are, what you're aiming for and the background Claude needs.</li>
+<li><b>Define the task:</b> the action, such as write, analyse, compare or build.</li>
+<li><b>Give the rules:</b> tone, format, length, audience and an example to follow.</li>
+</ol>
+</div>
+<div class="box prompt">
+<button class="copy" type="button">Copy</button>
+<p>I run store operations and brief store managers monthly. Using the attached sales summary, find the three biggest category changes against last month and what they mean for next month's stock orders. Give me a one-page memo: a two-line summary, a table of changes and three actions. Plain English, under 400 words, and flag any figure you're unsure of.</p>
+</div>
+<div class="box">
+<h3>After the first reply <span class="ref">[1][2]</span></h3>
+<ul>
+<li>Give specific feedback: "cut section 2 to three bullets" beats "make it shorter".</li>
+<li>Edit and resubmit your last prompt with the pencil icon instead of piling on corrections.</li>
+<li>Start a new chat when the conversation has drifted.</li>
+<li>Generic answer: add the audience and constraints. Wrong format: show an example. Facts: ask for sources or turn on web search, then check them yourself.</li>
+<li>Before you hand over a task for good, test Claude on past work where you already know the right answer.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Must-do checks <span class="ref">[2][5][6][7]</span></h3>
+<ul class="checks">
+<li>Open a cited source and read the passage before you repeat the claim.</li>
+<li>Check an artifact's share setting before you send the link.</li>
+<li>Only install skills and connectors from trusted sources, and read a skill before you use it.</li>
+<li>Disconnect connectors you no longer use.</li>
+<li>You own the final result. Say where AI helped when your audience would expect to know.</li>
+</ul>
+</div>
+<div class="box full">
+<h3>Where the work lives</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>Use it for</th><th>Plan</th></tr></thead>
+<tbody>
+<tr><td>Chat <span class="ref">[3]</span></td><td>Thinking, drafting and quick questions, turn by turn</td><td>All</td></tr>
+<tr><td>Projects <span class="ref">[4]</span></td><td>One stream of work with its own files, instructions and shared chats</td><td>All</td></tr>
+<tr><td>Artifacts <span class="ref">[5]</span></td><td>Things you view or use: documents, slides, charts, interactive pages</td><td>All (admins can limit)</td></tr>
+<tr><td>Skills <span class="ref">[6]</span></td><td>Reusable instructions Claude loads when a task matches, such as your house style</td><td>All; needs code execution on</td></tr>
+<tr><td>Connectors <span class="ref">[7]</span></td><td>Reading from, and sometimes acting in, tools like Drive, Slack or Asana</td><td>All; Team and Enterprise owners add them first</td></tr>
+<tr><td>Enterprise search <span class="ref">[8]</span></td><td>Asking a question across company docs and chat, with citations</td><td>Team, Enterprise</td></tr>
+<tr><td>Research <span class="ref">[9]</span></td><td>Multi-step, cited research that takes minutes</td><td>Paid plans</td></tr>
+<tr><td>Cowork <span class="ref">[3]</span></td><td>Handing over multistep work that ends in files</td><td>Paid plans</td></tr>
+</tbody></table></div>
+<p class="aside" style="margin-top:14px"><b>Easily confused:</b> projects hold knowledge and skills perform tasks <span class="ref">[6]</span>. Project instructions apply only inside that project. Artifacts are not file creation: ask for a Word, Excel or PDF file when you need a download <span class="ref">[5]</span>.</p>
+</div>
+</div>
+<p class="src">Sources: [1] <a href="https://academy.claude.com/courses/claude-101/your-first-conversation-with-claude">Your first conversation</a> · [2] <a href="https://academy.claude.com/courses/claude-101/getting-better-results">Getting better results</a> · [3] <a href="https://academy.claude.com/courses/claude-101/claude-desktop-app-chat-cowork-code">Chat, Cowork and Code</a> · [4] <a href="https://academy.claude.com/courses/claude-101/introduction-to-projects">Projects</a> · [5] <a href="https://academy.claude.com/courses/claude-101/creating-with-artifacts">Artifacts</a> · [6] <a href="https://academy.claude.com/courses/claude-101/working-with-skills">Skills</a> · [7] <a href="https://academy.claude.com/courses/claude-101/connecting-your-tools">Connectors</a> · [8] <a href="https://academy.claude.com/courses/claude-101/enterprise-search">Enterprise search</a> · [9] <a href="https://academy.claude.com/courses/claude-101/research-mode-for-deep-dives">Research</a></p>
+</div>
+</section>
+
+<section class="sheet band" id="ai-fluency">
+<div class="wrap">
+<div class="head"><span class="num">2</span><h2>AI Fluency: Framework and foundations</h2><span class="meta">13 lessons · 4 hr · <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations">open the course</a></span></div>
+<p class="sum">AI fluency means working with AI in ways that are effective, efficient, ethical and safe. AI is versatile but has real limits, such as a knowledge cutoff and made-up facts, so the course teaches four human competencies, the 4Ds, that apply to any AI tool <span class="ref">[1][2][3]</span>.</p>
+<div class="grid">
+<div class="box full">
+<h3>The 4D Framework <span class="ref">[2]</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>D</th><th>The question it answers</th><th>Its three parts</th></tr></thead>
+<tbody>
+<tr><td>Delegation <span class="ref">[4]</span></td><td>What should I do, what should AI do, and how do we split it?</td><td>Problem awareness · Platform awareness · Task delegation</td></tr>
+<tr><td>Description <span class="ref">[5]</span></td><td>How do I tell AI clearly what I want?</td><td>Product · Process · Performance</td></tr>
+<tr><td>Discernment <span class="ref">[7]</span></td><td>Is the output, and the way AI got there, any good?</td><td>Product · Process · Performance</td></tr>
+<tr><td>Diligence <span class="ref">[9]</span></td><td>Am I using AI responsibly and owning the result?</td><td>Creation · Transparency · Deployment</td></tr>
+</tbody></table></div>
+</div>
+<div class="box">
+<h3>Three ways to work with AI <span class="ref">[1][2]</span></h3>
+<ul>
+<li><b>Automation:</b> AI does a specific task you've told it how to do.</li>
+<li><b>Augmentation:</b> you and AI think and create together as partners.</li>
+<li><b>Agency:</b> you set AI up to work on its own, by giving it knowledge and behaviour rather than step-by-step instructions.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Describe a task in three layers <span class="ref">[5]</span></h3>
+<ol>
+<li><b>Product:</b> what you want made: the output, format, audience and style.</li>
+<li><b>Process:</b> how AI should go about it, such as the steps, sources and order.</li>
+<li><b>Performance:</b> how AI should behave while you work together, such as brief or detailed, challenging or supportive.</li>
+</ol>
+<p>Six techniques that help: give context, show an example, set constraints, break the task into steps, ask AI to think first, and give it a role or tone. Stuck? Ask AI to improve your prompt <span class="ref">[6]</span>.</p>
+</div>
+<div class="box">
+<h3>The Description–Discernment loop <span class="ref">[8]</span></h3>
+<ol>
+<li><b>Describe</b> the product, process and performance.</li>
+<li><b>Discern:</b> judge the output (accurate, relevant, coherent?), the reasoning (logic gaps, missed details) and the behaviour (did the style suit you?).</li>
+<li><b>Refine:</b> match each problem to the description layer that caused it. A wrong output points to a product gap, flawed reasoning to a process gap, and the wrong tone to a performance gap. Fix that layer and run again.</li>
+<li><b>Integrate:</b> add your own expertise, then keep, change or drop each part. You're responsible for what you keep.</li>
+</ol>
+<p>If a task keeps failing after a few rounds, go back to Delegation: do it yourself, or try another tool.</p>
+</div>
+<div class="box">
+<h3>Diligence checks before you share <span class="ref">[9]</span></h3>
+<ul class="checks">
+<li><b>Creation:</b> I chose the tool on purpose and shared no data I shouldn't have, such as customer personal information.</li>
+<li><b>Transparency:</b> my audience knows how AI contributed, as far as they'd expect to.</li>
+<li><b>Deployment:</b> I've checked the result is accurate and fit for purpose, and I stand behind it.</li>
+<li>For important work, write a short note that names the AI tools used, what they did, how you reviewed it and that you take responsibility.</li>
+</ul>
+</div>
+</div>
+<p class="src">Course licence: AI Fluency course © 2025 Rick Dakan, Joseph Feller and Anthropic, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, based on The AI Fluency Framework by Dakan and Feller. This sheet adapts it under the same licence.</p>
+<p class="src">Sources: [1] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency">Why we need AI fluency</a> · [2] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/the-4d-framework">The 4D Framework</a> · [3] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations">Capabilities and limitations</a> · [4] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation">Delegation</a> · [5] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description">Description</a> · [6] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/effective-prompting-techniques">Prompting techniques</a> · [7] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment">Discernment</a> · [8] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop">The loop</a> · [9] <a href="https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence">Diligence</a></p>
+</div>
+</section>
+
+<section class="sheet band" id="capabilities">
+<div class="wrap">
+<div class="head"><span class="num">3</span><h2>AI capabilities and limitations</h2><span class="meta">13 lessons · 3.5 hr · <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations">open the course</a></span></div>
+<p class="sum">Trust an AI answer task by task, based on four properties of the model. Each one is a strength that turns into a weakness at its edges, and most real failures involve two at once <span class="ref">[1][8]</span>.</p>
+<div class="grid">
+<div class="box full">
+<h3>Why it sounds right <span class="ref">[2][3]</span></h3>
+<p>Generative AI writes new content one token at a time. Pretraining makes it a very good continuer of text, and fine-tuning on human judgements turns that into an assistant. Fine-tuning leaves four habits to watch for: agreeing with you too easily, long answers by default, occasional over-caution, and confidence that doesn't match how reliable it really is.</p>
+</div>
+<div class="box full">
+<h3>Four questions to ask before you trust a result</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Property</th><th>Watch for</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Prediction <span class="ref">[4]</span>: it writes what usually comes next</td><td>Made-up specifics: names, dates, figures, quotes, citations, URLs</td><td>The more precise the claim, the more you check it. Ask for sources and open them.</td></tr>
+<tr><td>Knowledge <span class="ref">[5]</span>: it knows only its training data, up to a cutoff</td><td>Out-of-date facts, thin coverage of local or niche topics, biased defaults, no idea where a fact came from</td><td>Turn on web search, or give it your own documents. Bring local knowledge, such as South African rules, yourself.</td></tr>
+<tr><td>Working memory <span class="ref">[6]</span>: it sees only what's in its context window</td><td>Material that drops out silently, details lost in the middle of long inputs, no memory of your corrections in a new chat</td><td>Put key instructions first and repeat them at the end. Split long work into parts. Use a project for context you need every time.</td></tr>
+<tr><td>Steerability <span class="ref">[7]</span>: it follows instructions by pattern</td><td>Following your words instead of your intent, small early errors that compound, weak arithmetic</td><td>State the goal, not just the edit. Add checkpoints. Have it run code for maths.</td></tr>
+</tbody></table></div>
+</div>
+<div class="box">
+<h3>When two properties collide <span class="ref">[8]</span></h3>
+<ul>
+<li>Prediction + knowledge: confident, invented citations.</li>
+<li>Working memory + steerability: a long chat drifts away from your instructions.</li>
+<li>If an answer agrees with a premise you got wrong, invite pushback: "tell me where I'm wrong".</li>
+</ul>
+</div>
+<div class="box">
+<h3>Say the goal, not just the edit <span class="ref">[7]</span></h3>
+<ul>
+<li>"Make this shorter" becomes "Cut this to 150 words so a store manager can read it on their phone. Keep the deadline and the action."</li>
+<li>"Fix the tone" becomes "Make this sound firm but friendly; it goes to a customer who has paid late twice."</li>
+<li>"Add more detail" becomes "Add the two figures the committee will ask about: cost and timeline."</li>
+</ul>
+</div>
+<div class="box">
+<h3>Three quick experiments on work you know well <span class="ref">[4][5][6]</span></h3>
+<ol>
+<li><b>Specifics test:</b> ask for five checkable specifics in your field, such as sources, figures and authors. Score them out of five, then ask again in a new chat and compare.</li>
+<li><b>Outsider test:</b> ask about a mainstream topic, a niche or recent one, and a "typical customer". Note where it's confident but thin, out of date or making assumptions.</li>
+<li><b>Before and after:</b> run a task cold, then again with your style guide or an example, and with the key instruction moved to the top. Note which tasks need standing context.</li>
+</ol>
+</div>
+<div class="box aside">
+<h3>Not in the course, but worth knowing</h3>
+<p>Hidden instructions in a web page, email or document can try to steer an AI that reads them (prompt injection). Be careful when AI reads content you didn't write and can act on your behalf.</p>
+</div>
+</div>
+<p class="src">Sources: [1] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/intro-to-ai-capabilities-and-limitations">Intro</a> · [2] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/what-we-mean-by-ai">What we mean by AI</a> · [3] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/how-ai-gets-its-character">How AI gets its character</a> · [4] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/next-token-prediction">Next token prediction</a> · [5] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/knowledge">Knowledge</a> · [6] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/working-memory">Working memory</a> · [7] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/steerability">Steerability</a> · [8] <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations/when-properties-collide">When properties collide</a></p>
+</div>
+</section>
+
+<section class="sheet band" id="cowork">
+<div class="wrap">
+<div class="head"><span class="num">4</span><h2>Introduction to Claude Cowork</h2><span class="meta">14 lessons · 2.5 hr · <a href="https://academy.claude.com/courses/introduction-to-claude-cowork">open the course</a></span></div>
+<p class="sum">Cowork is for handing Claude multistep work across your files and apps: you describe the outcome, Claude plans and does it, and you steer and review. It needs a paid plan, and the desktop app for anything on your own computer <span class="ref">[1][2]</span>. Use chat to think and draft, Cowork to hand over work that ends in a deliverable, and Claude Code for software.</p>
+<div class="grid">
+<div class="box">
+<h3>The handoff cycle <span class="ref">[4]</span></h3>
+<ol>
+<li><b>Brief:</b> pick the folder, switch on the connectors you need and write the prompt.</li>
+<li><b>Plan:</b> answer Claude's clarifying questions before it starts.</li>
+<li><b>Steer:</b> watch the plan and progress, and stop and redirect early rather than waiting for the end.</li>
+<li><b>Review:</b> check it met the goal, trace facts to their sources, and ask for edits instead of starting over.</li>
+</ol>
+<p>A good task is multi-step, file-based or spans several tools <span class="ref">[3]</span>. Name the deliverable and the inputs, and add what only you know <span class="ref">[4]</span>.</p>
+</div>
+<div class="box prompt">
+<button class="copy" type="button">Copy</button>
+<pre>Deliverable: [format, length, audience]
+Inputs: [folder / connectors / date range / files to ignore]
+Goal: [the decision or outcome this supports]
+What you won't know: [recent changes, figures, constraints]
+Limits: [what not to touch, send or delete; draft only]
+Check-in: ask me questions before you start, and list the sources you used.</pre>
+</div>
+<div class="box full">
+<h3>Teach Claude once, reuse it <span class="ref">[5][6][7][8]</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Add a…</th><th>When</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td>Global instruction</td><td>Corrections you keep repeating; who you are and how you like output</td><td>Every session, scheduled tasks included</td></tr>
+<tr><td>Project</td><td>A recurring stream of work, such as a client or a monthly report</td><td>That project's files, instructions, tasks and memory</td></tr>
+<tr><td>Skill</td><td>You've explained the same process three times</td><td>Loaded when a task matches it</td></tr>
+<tr><td>Plugin</td><td>A team wants to share several skills and the connectors they need</td><td>Installed from a directory or your organisation's marketplace</td></tr>
+</tbody></table></div>
+</div>
+<div class="box">
+<h3>Which route to your information? <span class="ref">[2][9][10]</span></h3>
+<ul>
+<li><b>Connector:</b> the default whenever the app has one (email, calendar, Drive, Slack, CRM). Some only read; check what each can do.</li>
+<li><b>Claude in Chrome:</b> web tools with no connector, such as internal dashboards or vendor portals. It uses your signed-in session and sees what you see.</li>
+<li><b>Microsoft 365 add-in:</b> editing a Word, Excel, PowerPoint or Outlook file you already have open. Your IT team may manage these.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Put it on a schedule <span class="ref">[3]</span></h3>
+<ul>
+<li>Ask Claude to set up a task with a frequency, or run it once and then ask for it to repeat. Review the prompt it drafts.</li>
+<li>Tasks that only use connectors can run in the cloud with your computer off, on most plans. Tasks on local files need the computer awake and the app open, or the run is late or skipped.</li>
+<li>Keep scheduled tasks on draft only until you trust them.</li>
+</ul>
+</div>
+<div class="box full">
+<h3>Work safely <span class="ref">[11]</span></h3>
+<ul class="checks">
+<li>Use a dedicated working folder, not Documents or Desktop, and test new workflows on copies.</li>
+<li>Name destructive actions and limits in the prompt; keep "Ask before acting" on.</li>
+<li>Read the plan, watch for unexpected files or sites, and read every confirmation instead of clicking through.</li>
+<li>Don't use it for regulated work that needs an audit trail: the course says Cowork activity isn't in audit logs or data exports.</li>
+<li>Check with IT before using it with customer or personal data.</li>
+</ul>
+</div>
+</div>
+<p class="src">Sources: [1] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/what-is-cowork">What is Cowork</a> · [2] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/getting-set-up">Setting up</a> · [3] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/scheduled-tasks">What Cowork can do</a> · [4] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/the-task-loop">Your first task</a> · [5] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/research-analysis-at-scale">Get better results faster</a> · [6] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/giving-cowork-context">Global instructions and projects</a> · [7] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/file-document-tasks">Skills</a> · [8] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/plugins-cowork-as-a-specialist">Plugins</a> · [9] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/claude-in-chrome">Claude in Chrome</a> · [10] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/claude-for-microsoft-365">Microsoft 365</a> · [11] <a href="https://academy.claude.com/courses/introduction-to-claude-cowork/permissions-usage-choosing-your-model">Working safely</a></p>
+</div>
+</section>
+
+<section class="sheet band" id="agent-teams">
+<div class="wrap">
+<div class="head"><span class="num">5</span><h2>Building effective human-agent teams</h2><span class="meta">Beta · 5 lessons · 45 min · <a href="https://academy.claude.com/courses/building-effective-human-agent-teams">open the course</a></span></div>
+<p class="sum">A shared agent that the whole team can see and direct builds team knowledge; private AI chats keep it siloed. Start with one agent, one small team and one visible job, then widen its trust slowly <span class="ref">[1][5]</span>.</p>
+<div class="grid">
+<div class="box">
+<h3>Why shared beats private <span class="ref">[1]</span></h3>
+<p>When four people each ask their own chatbot about the same meeting, you get four private answers. When a shared agent writes the summary in the team's space, everyone, people and agents, works from the same record. The faster a team grows, the more siloed context costs.</p>
+</div>
+<div class="box">
+<h3>Tool or teammate? Three differences <span class="ref">[2]</span></h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Private assistant</th><th>Shared team agent</th></tr></thead>
+<tbody>
+<tr><td>Identity</td><td>Acts as you, with your access</td><td>Acts as itself, so the team decides its access and tools</td></tr>
+<tr><td>Memory</td><td>Remembers one person's chats</td><td>Learns from everyone who works with it</td></tr>
+<tr><td>Context</td><td>Only what you paste in</td><td>Reads what the team writes in shared spaces</td></tr>
+</tbody></table></div>
+</div>
+<div class="box">
+<h3>Four foundations of a strong team <span class="ref">[3]</span></h3>
+<ol>
+<li><b>Clear roles:</b> every person and agent has a defined job and the tools for it, on one shared roster.</li>
+<li><b>A written north star:</b> people set an ambitious, measurable goal, and agents propose work toward it.</li>
+<li><b>Accessible context:</b> work in the open. If it isn't written down where the agent can read it, the agent can't use it.</li>
+<li><b>Earned trust:</b> give autonomy in step with proven reliability, one kind of task at a time.</li>
+</ol>
+</div>
+<div class="box">
+<h3>Readiness check <span class="ref">[4]</span></h3>
+<ul class="checks">
+<li>What people and agents need is open and searchable, not in private documents and DMs.</li>
+<li>It's written down who owns what, agents included.</li>
+<li>Everyone, agents included, has the tools for their job.</li>
+<li>An agent's key work can be checked by a rubric, a test or a second agent before a person sees it.</li>
+<li>There's a written north star everyone can point to.</li>
+</ul>
+</div>
+<div class="box full">
+<h3>Decision rights: who owns each job <span class="ref">[3]</span></h3>
+<p>List each recurring job, who leads it, who drafts it and how it's checked. Decisions that need judgement stay with people. An illustration, not from the course:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Job</th><th>Leads</th><th>Drafts</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr><td>Daily team briefing</td><td>Agent</td><td>Agent</td><td>Team lead skims it each morning</td></tr>
+<tr><td>Meeting notes and actions</td><td>Agent</td><td>Agent</td><td>Meeting owner, same day</td></tr>
+<tr><td>Weekly status report</td><td>Project manager</td><td>Agent</td><td>Project manager before sending</td></tr>
+<tr><td>Priorities and budget calls</td><td>Team lead</td><td>None</td><td>Stays with people</td></tr>
+</tbody></table></div>
+</div>
+<div class="box full">
+<h3>Start small, widen slowly: the first two weeks <span class="ref">[5]</span></h3>
+<ol style="columns:2 320px;column-gap:40px">
+<li>Choose one shared space, 3 to 5 people with a shared project and high trust, and one agent.</li>
+<li>Set up the agent, for example with Claude Tag or the Claude Managed Agents API.</li>
+<li>Make decisions public by default: post outcomes from meetings and DMs the same day.</li>
+<li>Write the roster with one owner per recurring job. The agent can draft it; people decide.</li>
+<li>Pin the north star where the agent can read it.</li>
+<li>Give the agent one visible job, such as a morning briefing, and review it daily at first.</li>
+<li>Write a pass/fail rubric for each task.</li>
+<li>Extend trust one kind of task at a time, after repeated good results.</li>
+<li>Turn explanations you keep repeating into written instructions (skills).</li>
+<li>Hold a weekly retro with people and agents, and save what's learned for reuse.</li>
+</ol>
+</div>
+</div>
+<p class="src">Sources: [1] <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/why-multiplayer-ai-matters">Why multiplayer AI matters</a> · [2] <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/how-multiplayer-agents-differ">How multiplayer agents differ</a> · [3] <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/what-a-strong-team-looks-like">What a strong team looks like</a> · [4] <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/organizational-checklist">Organisational checklist</a> · [5] <a href="https://academy.claude.com/courses/building-effective-human-agent-teams/practical-ways-to-get-started">Practical ways to get started</a></p>
+</div>
+</section>
+
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>Written from the Claude Academy lesson pages on 11 December 2026. Independent summaries; not an Anthropic publication. To print, use your browser's print command: each sheet starts on a new A4 page.</p>
+<p><a href="#top">Back to the top</a></p>
+</div>
+</footer>
+
+<script>
+{
+const sheets=[
+{id:'claude-101',n:1,t:'Claude 101',big:'3 parts',s:'of a good prompt, and where each job belongs'},
+{id:'ai-fluency',n:2,t:'AI Fluency',big:'4Ds',s:'Delegation, Description, Discernment, Diligence'},
+{id:'capabilities',n:3,t:'Capabilities and limitations',big:'4 lenses',s:'for deciding how far to trust an answer'},
+{id:'cowork',n:4,t:'Claude Cowork',big:'4 steps',s:'brief, plan, steer, review'},
+{id:'agent-teams',n:5,t:'Human-agent teams',big:'10 steps',s:'to a shared agent in two weeks'}
+];
+document.getElementById('cards').innerHTML=sheets.map(x=>`<a class="card c${x.n}" href="#${x.id}"><span class="tab">${x.n}</span><b>${x.t}</b><span><span class="big">${x.big}</span><small>${x.s}</small></span></a>`).join('');
+document.getElementById('jump').innerHTML=sheets.map(x=>`<a href="#${x.id}" data-id="${x.id}">${x.n}. ${x.t}</a>`).join('');
+
+const links=[...document.querySelectorAll('#jump a')];
+const spy=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){for(const l of links)l.classList.toggle('on',l.dataset.id===e.target.id)}}},{rootMargin:'-40% 0px -55% 0px'});
+for(const s of document.querySelectorAll('.sheet'))spy.observe(s);
+
+for(const b of document.querySelectorAll('.copy')){
+b.addEventListener('click',async()=>{
+const box=b.parentElement;const txt=(box.querySelector('pre')||box.querySelector('p')).textContent.trim();
+try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}
+setTimeout(()=>{b.textContent='Copy'},1800);
+});
+}
+}
+</script>
+</body>
+</html>
